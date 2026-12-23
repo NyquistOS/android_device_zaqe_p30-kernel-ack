@@ -18,18 +18,41 @@ The modules are signed with the NyquistOS module signing key
 ## Source
 
 This is the output of `//devices/zaqe/p30:zaqe_p30_dist`, copied unchanged
-from the dist directory `nyquist-ack/out/p30-trusty-final` (2026-12-19),
+from the dist directory `nyquist-ack/out/p30-rc9` (2026-12-23),
 built from clean trees at these commits:
 
 | Repository                | Branch         | Commit       |
 |---------------------------|----------------|--------------|
-| `kernel_common`           | `nyquist-24.0` | `6a50a84a20` |
+| `kernel_common`           | `nyquist-24.0` | `58a762375c` |
 | `kernel_devices_zaqe_p30` | `nyquist-24.0` | `ec38fb8`    |
 | `kernel_gpu_img_rogue`    | `nyquist-24.0` | `bdc6527995` |
 | `kernel_gpu_mediatek`     | `nyquist-24.0` | `e961e11782` |
 
-Against the previous prebuilt (`p30-final`, `kernel_common` at
-`59c4939815`, `kernel_devices_zaqe_p30` at `5f19489`):
+Against the previous prebuilt (`p30-trusty-final`, `kernel_common` at
+`6a50a84a20`):
+
+- CPU clocks and rails (`b77b1ab973`..`606d0b58b9`, `00049ca92c`): the
+  CPU and CCI PLLs hop to their new rate instead of being relocked, and
+  one regulator coupler steps the Vproc and Vsram pair that both clusters
+  and the CCI share. The phone locked up at random before.
+- Sleep (`7d83af6fbd`, `7209edd9fb`, `35fa07af57`, `1c5d84515a`,
+  `58a762375c`): the watchdog covers the reboot and the sleep
+  transitions, and USB works again after every sleep. The USB controller
+  and its PHY are off while the port is unused. Wi-Fi no longer refuses
+  one sleep in ten.
+- Temperatures (`6e9bab65ba`): the calibration is applied, which was
+  ignored: they read 16 to 20 degrees too low. Trip points interrupt
+  instead of being polled.
+- Display and touch (`33be28ebdd`, `5ad6920a72`, `e9f475417d`): the
+  display engine and the touch controller are off with the screen, and
+  the touch controller no longer delays the display when it comes on.
+- Radios (`554fd319e8`, `a9352bf403`, `f03f579438`, `3dd9313d98`):
+  Bluetooth data moves by DMA, Wi-Fi sleeps while idle, and the soft AP
+  delivers broadcasts and no longer stalls during uploads.
+- PMIC accesses (`fcb601daa8`) no longer sleep for a few microseconds.
+
+The prebuilt before that (`p30-trusty-final`) changed, against `p30-final`
+(`kernel_common` at `59c4939815`, `kernel_devices_zaqe_p30` at `5f19489`):
 
 - Trusty (`d7e0f772fb`, `d11db3423f`, `6a50a84a20`, `ec38fb8`): the
   Trusty driver of AOSP `kernel/common-modules/trusty` at `753a37b7fde4`
@@ -40,7 +63,7 @@ Against the previous prebuilt (`p30-final`, `kernel_common` at
   no FF-A notifications. Android's KeyMint, Gatekeeper and secure storage
   reach Trusty through `/dev/trusty-ipc-dev0`.
 
-The prebuilt before that (`p30-final`) changed, against `p30-pm3`
+The one before (`p30-final`) changed, against `p30-pm3`
 (`kernel_common` at `538b8f79bb`, `kernel_devices_zaqe_p30` at
 `31317cc`):
 
