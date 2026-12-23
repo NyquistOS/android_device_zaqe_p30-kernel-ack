@@ -18,12 +18,12 @@ The modules are signed with the NyquistOS module signing key
 ## Source
 
 This is the output of `//devices/zaqe/p30:zaqe_p30_dist`, copied unchanged
-from the dist directory `nyquist-ack/out/p30-chg2` (2026-12-23),
+from the dist directory `nyquist-ack/out/p30-chg3` (2026-12-23),
 built from the contents of these commits:
 
 | Repository                | Branch         | Commit       |
 |---------------------------|----------------|--------------|
-| `kernel_common`           | `nyquist-24.0` | `cd6ecd236a` |
+| `kernel_common`           | `nyquist-24.0` | `fabe7cb105` |
 | `kernel_devices_zaqe_p30` | `nyquist-24.0` | `ec38fb8`    |
 | `kernel_gpu_img_rogue`    | `nyquist-24.0` | `bdc6527995` |
 | `kernel_gpu_mediatek`     | `nyquist-24.0` | `e961e11782` |
@@ -31,9 +31,9 @@ built from the contents of these commits:
 Against the previous prebuilt (`p30-rc12`, `kernel_common` at
 `ee8bf4cee9`):
 
-- Charging (`c0a5a86be5`, `1f4e1dd8ff`): it stops while the battery is
-  colder than 0 or hotter than 50 degrees Celsius, as on the stock
-  firmware. Nothing stopped it before.
+- Charging (`c0a5a86be5`, `1f4e1dd8ff`, `fabe7cb105`): it stops while the
+  battery is colder than 0 or hotter than 50 degrees Celsius, as on the
+  stock firmware, also during a sleep. Nothing stopped it before.
 - USB (`cd6ecd236a`): after a sleep with a computer attached, the gadget could
   connect but pass no data until a reboot.
 
