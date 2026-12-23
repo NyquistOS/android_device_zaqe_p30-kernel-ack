@@ -18,18 +18,26 @@ The modules are signed with the NyquistOS module signing key
 ## Source
 
 This is the output of `//devices/zaqe/p30:zaqe_p30_dist`, copied unchanged
-from the dist directory `nyquist-ack/out/p30-chg3` (2026-12-23),
+from the dist directory `nyquist-ack/out/p30-splash2` (2026-12-24),
 built from the contents of these commits:
 
 | Repository                | Branch         | Commit       |
 |---------------------------|----------------|--------------|
-| `kernel_common`           | `nyquist-24.0` | `fabe7cb105` |
+| `kernel_common`           | `nyquist-24.0` | `89dc0c3549` |
 | `kernel_devices_zaqe_p30` | `nyquist-24.0` | `ec38fb8`    |
 | `kernel_gpu_img_rogue`    | `nyquist-24.0` | `bdc6527995` |
 | `kernel_gpu_mediatek`     | `nyquist-24.0` | `e961e11782` |
 
-Against the previous prebuilt (`p30-rc12`, `kernel_common` at
-`ee8bf4cee9`):
+Against the previous prebuilt (`p30-chg3`, `kernel_common` at
+`fabe7cb105`):
+
+- Display (`f6d38ea0d0` to `89dc0c3549`): the drivers take the display over
+  while it shows the logo of U-Boot, which stays until the first frame of the
+  boot animation, the charging screen or recovery. The display went dark for
+  about 15 seconds before.
+
+The prebuilt before that (`p30-chg3`) changed, against `p30-rc12`
+(`ee8bf4cee9`):
 
 - Charging (`c0a5a86be5`, `1f4e1dd8ff`, `fabe7cb105`): it stops while the
   battery is colder than 0 or hotter than 50 degrees Celsius, as on the
