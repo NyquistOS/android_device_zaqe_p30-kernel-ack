@@ -18,18 +18,28 @@ The modules are signed with the NyquistOS module signing key
 ## Source
 
 This is the output of `//devices/zaqe/p30:zaqe_p30_dist`, copied unchanged
-from the dist directory `nyquist-ack/out/p30-rc9` (2026-12-23),
+from the dist directory `nyquist-ack/out/p30-rc10` (2026-12-23),
 built from clean trees at these commits:
 
 | Repository                | Branch         | Commit       |
 |---------------------------|----------------|--------------|
-| `kernel_common`           | `nyquist-24.0` | `58a762375c` |
+| `kernel_common`           | `nyquist-24.0` | `3717b1ef53` |
 | `kernel_devices_zaqe_p30` | `nyquist-24.0` | `ec38fb8`    |
 | `kernel_gpu_img_rogue`    | `nyquist-24.0` | `bdc6527995` |
 | `kernel_gpu_mediatek`     | `nyquist-24.0` | `e961e11782` |
 
-Against the previous prebuilt (`p30-trusty-final`, `kernel_common` at
-`6a50a84a20`):
+Against the previous prebuilt (`p30-rc9`, `kernel_common` at
+`58a762375c`):
+
+- CPU idle (`3717b1ef53`): idle CPUs and clusters lose their power. This
+  kernel must run with the BL31 of `NyquistOS/trusted-firmware-a` at
+  `ba729ebae` or newer: older ones refuse these idle states, and the CPUs
+  then never sleep.
+- Battery gauge (`5154aa0f91`): the charge counter was read wrong, and the
+  battery level could jump to 1 % with the battery full.
+
+The prebuilt before that (`p30-rc9`) changed, against `p30-trusty-final`
+(`kernel_common` at `6a50a84a20`):
 
 - CPU clocks and rails (`b77b1ab973`..`606d0b58b9`, `00049ca92c`): the
   CPU and CCI PLLs hop to their new rate instead of being relocked, and
@@ -51,7 +61,7 @@ Against the previous prebuilt (`p30-trusty-final`, `kernel_common` at
   delivers broadcasts and no longer stalls during uploads.
 - PMIC accesses (`fcb601daa8`) no longer sleep for a few microseconds.
 
-The prebuilt before that (`p30-trusty-final`) changed, against `p30-final`
+The one before (`p30-trusty-final`) changed, against `p30-final`
 (`kernel_common` at `59c4939815`, `kernel_devices_zaqe_p30` at `5f19489`):
 
 - Trusty (`d7e0f772fb`, `d11db3423f`, `6a50a84a20`, `ec38fb8`): the
