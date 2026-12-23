@@ -18,18 +18,27 @@ The modules are signed with the NyquistOS module signing key
 ## Source
 
 This is the output of `//devices/zaqe/p30:zaqe_p30_dist`, copied unchanged
-from the dist directory `nyquist-ack/out/p30-rc12` (2026-12-23),
-built from clean trees at these commits:
+from the dist directory `nyquist-ack/out/p30-chg2` (2026-12-23),
+built from the contents of these commits:
 
 | Repository                | Branch         | Commit       |
 |---------------------------|----------------|--------------|
-| `kernel_common`           | `nyquist-24.0` | `ee8bf4cee9` |
+| `kernel_common`           | `nyquist-24.0` | `cd6ecd236a` |
 | `kernel_devices_zaqe_p30` | `nyquist-24.0` | `ec38fb8`    |
 | `kernel_gpu_img_rogue`    | `nyquist-24.0` | `bdc6527995` |
 | `kernel_gpu_mediatek`     | `nyquist-24.0` | `e961e11782` |
 
-Against the previous prebuilt (`p30-rc9`, `kernel_common` at
-`58a762375c`):
+Against the previous prebuilt (`p30-rc12`, `kernel_common` at
+`ee8bf4cee9`):
+
+- Charging (`c0a5a86be5`, `1f4e1dd8ff`): it stops while the battery is
+  colder than 0 or hotter than 50 degrees Celsius, as on the stock
+  firmware. Nothing stopped it before.
+- USB (`cd6ecd236a`): after a sleep with a computer attached, the gadget could
+  connect but pass no data until a reboot.
+
+The prebuilt before that (`p30-rc12`) changed, against `p30-rc9`
+(`kernel_common` at `58a762375c`):
 
 - CPU idle (`3717b1ef53`): idle CPUs and clusters lose their power. This
   kernel must run with the BL31 of `NyquistOS/trusted-firmware-a` at
@@ -42,7 +51,7 @@ Against the previous prebuilt (`p30-rc9`, `kernel_common` at
 - Wi-Fi reset (`ee8bf4cee9`): after a reset of the subsystem, the station
   connects anew at once instead of losing its traffic for some 20 seconds.
 
-The prebuilt before that (`p30-rc9`) changed, against `p30-trusty-final`
+The one before (`p30-rc9`) changed, against `p30-trusty-final`
 (`kernel_common` at `6a50a84a20`):
 
 - CPU clocks and rails (`b77b1ab973`..`606d0b58b9`, `00049ca92c`): the
