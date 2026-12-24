@@ -17,6 +17,7 @@ mtk-cci-devfreq.ko
 mediatek-cpufreq.ko
 mtk-dvfsrc.ko
 mtk-dvfsrc-regulator.ko
+mtk-dvfsrc-cpu.ko
 system_heap.ko
 ged.ko
 pvrsrvkm.ko
