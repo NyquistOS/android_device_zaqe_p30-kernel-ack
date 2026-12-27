@@ -18,18 +18,26 @@ The modules are signed with the NyquistOS module signing key
 ## Source
 
 This is the output of `//devices/zaqe/p30:zaqe_p30_dist`, copied unchanged
-from the dist directory `nyquist-ack/out/p30-drain1` (2026-12-27),
+from the dist directory `nyquist-ack/out/p30-gauge1` (2026-12-28),
 built from the contents of these commits:
 
 | Repository                | Branch         | Commit       |
 |---------------------------|----------------|--------------|
-| `kernel_common`           | `nyquist-24.0` | `600bef381d` |
+| `kernel_common`           | `nyquist-24.0` | `b5c7be4f4e` |
 | `kernel_devices_zaqe_p30` | `nyquist-24.0` | `46ebc54`    |
 | `kernel_gpu_img_rogue`    | `nyquist-24.0` | `bdc6527995` |
 | `kernel_gpu_mediatek`     | `nyquist-24.0` | `e961e11782` |
 
-Against the previous prebuilt (`p30-perf1`, `kernel_common` at
-`271101c8f7`):
+Against the previous prebuilt (`p30-drain1`, `kernel_common` at
+`600bef381d`):
+
+- Fuel gauge (`313adcee1d`, `b5c7be4f4e`): it takes the battery for the
+  2500 mAh one that it is, not for one of 2970 mAh, and learns its capacity
+  from the start of a discharge. The player went from 14 % to empty at once
+  before.
+
+The prebuilt before that (`p30-drain1`) changed, against `p30-perf1`
+(`271101c8f7`):
 
 - Wi-Fi battery drain (`b284bb5288` to `600bef381d`): with Bluetooth in use,
   the radio stayed awake after the Wi-Fi was switched off, had no network
@@ -37,7 +45,7 @@ Against the previous prebuilt (`p30-perf1`, `kernel_common` at
   asleep instead of 14 mA. A few slow downloads no longer use up the DMA
   memory of the Wi-Fi, which is what made it hang.
 
-The prebuilt before that (`p30-perf1`) changed, against `p30-splash2`
+The one before that (`p30-perf1`) changed, against `p30-splash2`
 (`89dc0c3549`):
 
 - DRAM (`ec45d61593` to `271101c8f7`): the CPUs request a DRAM frequency
