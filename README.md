@@ -18,24 +18,33 @@ The modules are signed with the NyquistOS module signing key
 ## Source
 
 This is the output of `//devices/zaqe/p30:zaqe_p30_dist`, copied unchanged
-from the dist directory `nyquist-ack/out/p30-perf1` (2026-12-24),
+from the dist directory `nyquist-ack/out/p30-drain1` (2026-12-27),
 built from the contents of these commits:
 
 | Repository                | Branch         | Commit       |
 |---------------------------|----------------|--------------|
-| `kernel_common`           | `nyquist-24.0` | `271101c8f7` |
+| `kernel_common`           | `nyquist-24.0` | `600bef381d` |
 | `kernel_devices_zaqe_p30` | `nyquist-24.0` | `46ebc54`    |
 | `kernel_gpu_img_rogue`    | `nyquist-24.0` | `bdc6527995` |
 | `kernel_gpu_mediatek`     | `nyquist-24.0` | `e961e11782` |
 
-Against the previous prebuilt (`p30-splash2`, `kernel_common` at
-`89dc0c3549`):
+Against the previous prebuilt (`p30-perf1`, `kernel_common` at
+`271101c8f7`):
+
+- Wi-Fi battery drain (`b284bb5288` to `600bef381d`): with Bluetooth in use,
+  the radio stayed awake after the Wi-Fi was switched off, had no network
+  while the player slept, or had hung, and the player drew 59 to 115 mA
+  asleep instead of 14 mA. A few slow downloads no longer use up the DMA
+  memory of the Wi-Fi, which is what made it hang.
+
+The prebuilt before that (`p30-perf1`) changed, against `p30-splash2`
+(`89dc0c3549`):
 
 - DRAM (`ec45d61593` to `271101c8f7`): the CPUs request a DRAM frequency
   that goes with their own. It stayed at the lowest one before, unless a lot
   of data moved.
 
-The prebuilt before that (`p30-splash2`) changed, against `p30-chg3`
+The one before that (`p30-splash2`) changed, against `p30-chg3`
 (`fabe7cb105`):
 
 - Display (`f6d38ea0d0` to `89dc0c3549`): the drivers take the display over
