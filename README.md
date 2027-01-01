@@ -18,18 +18,42 @@ The modules are signed with the NyquistOS module signing key
 ## Source
 
 This is the output of `//devices/zaqe/p30:zaqe_p30_dist`, copied unchanged
-from the dist directory `nyquist-ack/out/p30-gauge1` (2026-12-28),
+from the dist directory `ack-p30-vm` (2026-12-29),
 built from the contents of these commits:
 
 | Repository                | Branch         | Commit       |
 |---------------------------|----------------|--------------|
-| `kernel_common`           | `nyquist-24.0` | `b5c7be4f4e` |
+| `kernel_common`           | `nyquist-24.0` | `7f55d502f4` |
 | `kernel_devices_zaqe_p30` | `nyquist-24.0` | `46ebc54`    |
-| `kernel_gpu_img_rogue`    | `nyquist-24.0` | `bdc6527995` |
+| `kernel_gpu_img_rogue`    | `nyquist-24.0` | `912537996b` |
 | `kernel_gpu_mediatek`     | `nyquist-24.0` | `e961e11782` |
 
-Against the previous prebuilt (`p30-drain1`, `kernel_common` at
-`600bef381d`):
+Against the previous prebuilt (`p30-gauge1`, `kernel_common` at
+`b5c7be4f4e`):
+
+- Freeze TCPM and delayed Type-C work during suspend and report port
+  activity to the power manager.
+- Stop Wi-Fi periodic work before the fallback to full power-down.
+- Use the fuel gauge's 16 Hz sample counter for average current.
+- Give SYSPLL its own clock ID, handle deferred CCI probing and the
+  optional MSA311 supply, and separate the audio debugfs directories.
+- Leave VBUS switching to the port driver when MUSB uses a role switch.
+- Initialize the AFE register cache from nonvolatile reset values while
+  the hardware is powered.
+- Request the audio IRQ disabled and drain it before the regmap goes
+  offline. Clear stale distributor state after the audio reset and while
+  the connectivity MCU is still held in reset.
+- Preserve the VMODEM supply on the P30 with the modem domain off.
+  The PMIC retains its sleep control of the regulator.
+- Document the infrastructure controller and system heap modules.
+
+In the PowerVR driver, first open and system suspend now coordinate
+when firmware initialization is deferred. If the device is still unopened
+and the platform confirms that the GPU is off, the driver keeps clients
+blocked across sleep and leaves the GPU off until its first open.
+
+The previous build (`p30-gauge1`) changed the following relative to
+`p30-drain1` at `600bef381d`.
 
 - Fuel gauge (`313adcee1d`, `b5c7be4f4e`): it takes the battery for the
   2500 mAh one that it is, not for one of 2970 mAh, and learns its capacity
